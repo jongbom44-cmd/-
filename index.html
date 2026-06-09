@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="interactive-circle" id="bgCircle1"></div>
+        <div class="interactive-circle" id="bgCircle2"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">MIRAERATION</div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item active">Home</a>
+            <a href="about.html" class="nav-item">About</a>
+            <a href="works.html" class="nav-item">Works</a>
+        </nav>
+    </header>
+
+    <main class="hero-container">
+        <div class="hero-content">
+            <h1 class="typing-title">
+                <span class="typing-text"></span><span class="cursor">|</span>
+            </h1>
+            <p class="hero-subtitle">AI Driven Marketer & Smart Office Expert</p>
+            <div class="hero-buttons">
+                <a href="about.html" class="btn btn-primary">더 알아보기</a>
+                <a href="works.html" class="btn btn-secondary">프로젝트 보기</a>
+            </div>
+        </div>
+
+        <div class="hero-image-wrap">
+            <div class="image-border-glow"></div>
+            <img src="kim-mirae.png" alt="AI 활용 마케터 김미래" class="hero-image">
+        </div>
+    </main>
+
+    <script>
+        // 1. 한 글자씩 써지는 타이핑 애니메이션 효과
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const typingText = document.querySelector('.typing-text');
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                typingText.textContent += text.charAt(index);
+                index++;
+                setTimeout(type, 90); // 타이핑 속도 조절 (밀리초 단위)
+            }
+        }
+        // 페이지 로드 후 타이핑 애니메이션 시작
+        window.addEventListener('DOMContentLoaded', type);
+
+        // 2. 마우스 움직임에 반응하는 은은한 배경 오브젝트 효과
+        const circle1 = document.getElementById('bgCircle1');
+        const circle2 = document.getElementById('bgCircle2');
+
+        window.addEventListener('mousemove', (e) => {
+            // 마우스 커서의 현재 위치 좌표 계산
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            // 마우스 움직임에 따라 원형 오브젝트들이 대칭적이거나 은은하게 따라오도록 배치
+            circle1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+            circle2.style.transform = `translate(${-mouseX * 0.02}px, ${-mouseY * 0.02}px)`;
+        });
+    </script>
+</body>
+</html>

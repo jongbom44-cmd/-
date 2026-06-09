@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | About</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* about.html 전용 추가 스타일 */
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 2rem 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--point-olive);
+        }
+
+        /* ─── 스킬 섹션 스타일 ─── */
+        .skill-section {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-intro {
+            color: var(--text-sub);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .skill-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .skill-name {
+            color: var(--text-main);
+        }
+
+        .skill-percentage {
+            color: var(--point-olive);
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        /* 초기 상태는 width 0%로 세팅 (JS로 애니메이션 제어) */
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--point-olive), #a3b86c);
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+
+        .trigger-btn-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        /* ─── 경력 로드맵 타임라인 스타일 ─── */
+        .timeline-section {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        /* 중앙 세로축 라인 */
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 7px;
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        /* 타임라인 포인트 아이콘 */
+        .timeline-dot {
+            position: absolute;
+            left: -2rem;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--bg-color);
+            border: 3px solid var(--point-olive);
+            z-index: 2;
+            box-shadow: 0 0 10px var(--point-olive-glow);
+        }
+
+        .timeline-date {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--point-olive);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-content {
+            background-color: var(--bg-card);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="interactive-circle" id="bgCircle1"></div>
+        <div class="interactive-circle" id="bgCircle2"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">MIRAERATION</div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="about.html" class="nav-item active">About</a>
+            <a href="works.html" class="nav-item">Works</a>
+        </nav>
+    </header>
+
+    <main class="about-container">
+        
+        <section class="skill-section">
+            <h2 class="section-title">Skills</h2>
+            <p class="skill-intro">데이터 분석 역량과 생성형 AI의 시너지를 극대화하여 기업의 AX 워크플로우 전환을 리드합니다.</p>
+            
+            <div class="skill-group">
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">AI 활용 능력 (Gemini / ChatGPT / Copilot)</span>
+                        <span class="skill-percentage" data-target="95">0%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="95%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">Office 자동화 (엑셀 / PPT)</span>
+                        <span class="skill-percentage" data-target="90">0%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="90%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">데이터 분석 (Python / Tableau)</span>
+                        <span class="skill-percentage" data-target="80">0%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-target="80%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trigger-btn-wrap">
+                <button class="btn btn-primary" id="fillSkillBtn">내 역량 확인하기</button>
+            </div>
+        </section>
+
+        <section style="margin-top: 5rem;">
+            <h2 class="section-title">Roadmap</h2>
+            <div class="timeline-section" style="margin-top: 2.5rem;">
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2025.03 ~ 2026.02</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">OO 기업 AI 도입 인턴</h3>
+                        <p class="timeline-desc">사내 생성형 AI 인프라 구축 및 현업 워크플로우 자동화를 기여하며 실무 프로세스 효율성을 대폭 개선했습니다.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2024.08</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">제1회 AX(AI 전환) 공모전 최우수상 수상</h3>
+                        <p class="timeline-desc">AI를 활용한 비즈니스 모델 피봇팅 및 스마트 오피스 운영 최적화 기획안을 제시하여 독창성과 시장성을 인정받았습니다.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 버튼 클릭 시 스킬 바 확장 및 숫자 카운트업 실행
+        const skillBtn = document.getElementById('fillSkillBtn');
+        const skillBars = document.querySelectorAll('.skill-bar-fill');
+        const skillPercentages = document.querySelectorAll('.skill-percentage');
+
+        skillBtn.addEventListener('click', () => {
+            // 1. 올리브색 게이지 바 애니메이션 실행
+            skillBars.forEach(bar => {
+                const barTarget = bar.getAttribute('data-target');
+                bar.style.width = barTarget;
+            });
+
+            // 2. 0%에서 목표 수치까지 부드러운 카운트업 연출
+            skillPercentages.forEach(textNode => {
+                const targetNumber = parseInt(textNode.getAttribute('data-target'));
+                let currentNumber = 0;
+                
+                const duration = 1500; // 게이지 바 속도와 맞춘 1.5초 타이밍
+                const counterInterval = setInterval(() => {
+                    currentNumber++;
+                    textNode.textContent = currentNumber + '%';
+                    
+                    if (currentNumber >= targetNumber) {
+                        clearInterval(counterInterval);
+                    }
+                }, duration / targetNumber);
+            });
+            
+            // 버튼 비활성화 및 상태 전환 효과
+            skillBtn.textContent = "역량 충전 완료 ✨";
+            skillBtn.style.opacity = "0.8";
+            skillBtn.style.pointerEvents = "none";
+        });
+
+        // 마우스 움직임에 반응하는 은은한 배경 오브젝트 효과 (공통)
+        const circle1 = document.getElementById('bgCircle1');
+        const circle2 = document.getElementById('bgCircle2');
+
+        window.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            circle1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+            circle2.style.transform = `translate(${-mouseX * 0.02}px, ${-mouseY * 0.02}px)`;
+        });
+    </script>
+</body>
+</html>

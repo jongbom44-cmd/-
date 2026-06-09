@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Works</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* works.html 전용 추가 스타일 */
+        .works-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background-color: var(--point-olive);
+        }
+
+        .section-subtitle {
+            color: var(--text-sub);
+            font-size: 1rem;
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+
+        /* ─── 프로젝트 카드 그리드 레이아웃 ─── */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .card-top {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            align-self: flex-start;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--point-olive);
+            background-color: rgba(138, 154, 91, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .project-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            word-break: keep-all;
+        }
+
+        .project-result {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--point-olive);
+            padding: 0.7rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            display: block;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        .result-highlight {
+            color: var(--point-olive);
+        }
+
+        /* 호버 효과 */
+        .project-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--point-olive);
+            box-shadow: 0 15px 35px var(--point-olive-glow);
+        }
+
+        /* 자세히 보기 버튼 (a 태그에서 button 태그로 변경 스타일 유지) */
+        .project-card .btn-modal-open {
+            width: 100%;
+            text-align: center;
+            padding: 0.7rem;
+            font-size: 0.9rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project-card .btn-modal-open:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--point-olive);
+            color: var(--point-olive);
+            transform: translateY(-2px);
+        }
+
+        /* ─── 모달(Modal) 팝업창 스타일 ─── */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); /* 반투명한 검은색 배경 */
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none; /* 기본 상태에서는 마우스 무시 및 숨김 */
+            transition: opacity 0.4s ease;
+        }
+
+        /* 모달 활성화 되었을 때 */
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window {
+            background-color: var(--bg-card); /* 다크모드 카드 배경색 */
+            width: 90%;
+            max-width: 600px;
+            border-radius: 16px;
+            border: 2px solid var(--point-olive); /* 올리브색 테두리 */
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--point-olive-glow);
+            transform: scale(0.85); /* 부드럽게 커지며 나타나는 효과용 */
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .modal-overlay.active .modal-window {
+            transform: scale(1);
+        }
+
+        /* 닫기 버튼 (x) */
+        .modal-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            line-height: 1;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--point-olive);
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            padding-right: 1.5rem; /* 닫기 버튼과 겹침 방지 */
+        }
+
+        .modal-body {
+            font-size: 1rem;
+            color: var(--text-sub);
+            line-height: 1.8;
+            word-break: keep-all;
+        }
+
+        .modal-body strong {
+            color: var(--point-olive);
+        }
+
+        /* ─── 반응형 모바일 레이아웃 ─── */
+        @media (max-width: 968px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .project-card {
+                min-height: auto;
+            }
+            .modal-window {
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="interactive-circle" id="bgCircle1"></div>
+        <div class="interactive-circle" id="bgCircle2"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">MIRAERATION</div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="about.html" class="nav-item">About</a>
+            <a href="works.html" class="nav-item active">Works</a>
+        </nav>
+    </header>
+
+    <main class="works-container">
+        
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">AI 기술과 도메인 지식을 융합하여 도출해낸 비즈니스 솔루션입니다.</p>
+
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <div class="card-top">
+                    <div class="project-tag">MARKETING</div>
+                    <h3 class="project-title">AI를 활용한 개인화 타겟 광고 캠페인</h3>
+                    <p class="project-desc">고객 행동 데이터를 실시간으로 수집하고 생성형 AI 프롬프트를 연동하여 초개인화된 맞춤형 광고 카피를 자동 발행합니다.</p>
+                    <div class="project-result">
+                        <span class="result-label">Key Achievement</span>
+                        <span class="result-value">광고 효율 <span class="result-highlight">클릭률(CTR) 20% 상승</span> 달성</span>
+                    </div>
+                </div>
+                <button class="btn-modal-open" 
+                        data-title="AI를 활용한 개인화 타겟 광고 캠페인" 
+                        data-desc="본 프로젝트는 생성형 AI 인프라와 퍼포먼스 마케팅을 유기적으로 결합한 AX 성공 사례입니다. 마케팅 퍼널별 핵심 전환 행동 지표를 Python 데이터 파이프라인으로 트래킹하고, 축적된 관심사 테마를 LLM 프롬프트에 실시간 매핑하여 맞춤형 광고 에셋을 자동 최적화시켰습니다. <br><br>그 결과 타겟팅 정확도가 획기적으로 개선되었으며, 최종 핵심 성과 지표인 <strong>광고 클릭률(CTR) 20% 상승</strong>이라는 폭발적인 비즈니스 임팩트를 증명해 냈습니다.">
+                    자세히 보기
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-top">
+                    <div class="project-tag">AUTOMATION</div>
+                    <h3 class="project-title">파이썬 기반 보고서 자동 생성 봇 개발</h3>
+                    <p class="project-desc">매주 반복되던 마케팅 성과 지표 취합 및 수작업 문서 생성을 개선하기 위해, 자동화 리포트 메일 발송 봇을 구현했습니다.</p>
+                    <div class="project-result">
+                        <span class="result-label">Key Achievement</span>
+                        <span class="result-value">단순 반복 업무 <span class="result-highlight">업무 시간 50% 단축</span></span>
+                    </div>
+                </div>
+                <button class="btn-modal-open" 
+                        data-title="파이썬 기반 보고서 자동 생성 봇 개발" 
+                        data-desc="수작업으로 발생하는 휴먼 에러를 방지하고 스마트 오피스를 환경을 선도하고자 구축한 업무 자동화 시스템입니다. 데이터 처리 라이브러리 파이썬(Pandas)을 기반으로 다채널 분산 데이터를 단일 마스터 시트로 자동 통합 배치 가공합니다. <br><br>가공 완료된 원형 통계 테이블을 PPT 가이드라인 템플릿 양식에 맞춰 인쇄 가능한 문서화 포맷으로 빌드 및 스케줄러 자동 이메일 송출 서큘레이션을 결합하여 전체 <strong>단순 정형 보고서 작성 업무 시간을 무려 50%나 경감</strong>시키는 혁신을 주도했습니다.">
+                    자세히 보기
+                </button>
+            </div>
+
+            <div class="project-card">
+                <div class="card-top">
+                    <div class="project-tag">DATA ANALYSIS</div>
+                    <h3 class="project-title">KOSPI 시황 데이터 시각화 대시보드 제작</h3>
+                    <p class="project-desc">국내 증시의 변동성 데이터를 모니터링하기 위해 API 데이터를 가공하고, Tableau를 연동하여 반응형 대시보드를 구축했습니다.</p>
+                    <div class="project-result">
+                        <span class="result-label">Key Achievement</span>
+                        <span class="result-value">시황 분석 프로세스 <span class="result-highlight">실시간 데이터룸 구현</span></span>
+                    </div>
+                </div>
+                <button class="btn-modal-open" 
+                        data-title="KOSPI 시황 데이터 시각화 대시보드 제작" 
+                        data-desc="거시적인 경제 환경과 매크로 금융 데이터를 효율적으로 상시 관측하기 위해 구현된 고급 시각화 엔지니어링 프로젝트입니다. 오픈 금융 API 연동을 통해 일별 KOSPI 지수와 거래량 변화를 클라우드 데이터 웨어하우스에 안정적으로 파싱 및 적재 처리하였습니다.<br><br>이후 Tableau 반응형 대시보드 구조에 정교한 차트 세트를 디자인 매핑하여, 의사결정권자가 <strong>복잡한 원형 텍스트 데이터를 읽는 가독성 단계를 대폭 단축하고 실시간 시황 변동 추이를 직관적으로 원클릭 모니터링</strong>할 수 있는 전문적인 데이터룸 인프라 환경을 완성했습니다.">
+                    자세히 보기
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-window">
+            <button class="modal-close-btn" id="modalClose">&times;</button>
+            <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
+            <div class="modal-body" id="modalDesc">프로젝트 상세 설명 구역</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 모달 팝업 제어 로직 [cite: 1]
+        const modalOverlay = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalClose = document.getElementById('modalClose');
+        const openButtons = document.querySelectorAll('.btn-modal-open');
+
+        // 열기 기능: 버튼 클릭 시 해당하는 카드의 커스텀 데이터 주입 후 활성화 [cite: 1]
+        openButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const titleData = button.getAttribute('data-title');
+                const descData = button.getAttribute('data-desc');
+                
+                modalTitle.textContent = titleData;
+                modalDesc.innerHTML = descData; // HTML 태그(<br>, <strong>) 허용을 위해 innerHTML 사용
+                
+                modalOverlay.classList.add('active');
+            });
+        });
+
+        // 닫기 기능 함수
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        // 'x' 버튼 클릭 시 닫기 [cite: 1]
+        modalClose.addEventListener('click', closeModal);
+
+        // 모달창 바깥 영역(불투명 오버레이 배경) 클릭 시 닫기 [cite: 1]
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+
+        // 2. 마우스 움직임에 반응하는 은은한 배경 오브젝트 효과 (공통 구조)
+        const circle1 = document.getElementById('bgCircle1');
+        const circle2 = document.getElementById('bgCircle2');
+
+        window.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            circle1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+            circle2.style.transform = `translate(${-mouseX * 0.02}px, ${-mouseY * 0.02}px)`;
+        });
+    </script>
+</body>
+</html>
